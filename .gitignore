@@ -1,0 +1,20 @@
+# never commit data or outputs
+*.jsonl
+*.csv
+*.npy
+*.parquet
+*.safetensors
+*.bin
+*.pt
+*.png
+*.jpg
+*.jpeg
+*.pptx
+captions/
+runs/
+predictions/
+judge/
+data/
+logs/
+__pycache__/
+*.pyc

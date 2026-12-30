@@ -1,0 +1,61 @@
+# From configs/train_ep1_lr1e-4/medgemma_4b__no_metadata.yaml with LoRA also on the vision tower (as in the earlier MedGemma runs, which carried 162 SigLIP LoRA tensors); 2 shared GPUs.
+### model
+model_name_or_path: google/medgemma-4b-it
+image_max_pixels: 50176  # source images are 224 px; never upsample
+trust_remote_code: false  # none of the models needs remote code
+enable_liger_kernel: true  # fused kernels; chunked loss avoids materialising full-vocab logits
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target: all  # all linear layers of the language model and, with the tower unfrozen, of SigLIP
+freeze_vision_tower: false  # LoRA on the vision tower too
+freeze_multi_modal_projector: true
+
+### dataset
+dataset: fundus_no_metadata_train
+dataset_dir: /path/to/fundus_vlm/data/lf_70_15_15  # holds dataset_info.json (build_lf_dataset.py)
+media_dir: /path/to/Clip_Fundus_224_Final/images  # image paths in the data are relative to this
+template: gemma3
+cutoff_len: 1024
+tokenized_path: /path/to/fundus_vlm/runs/tokenized/gemma3/no_metadata_train  # shared by models with identical tokenization
+preprocessing_num_workers: 32
+dataloader_num_workers: 16
+
+### output
+output_dir: /path/to/fundus_vlm/runs/train_ep1_lr1e-4_vislora/medgemma_4b/no_metadata
+logging_steps: 20
+save_steps: 373  # 20 evals/saves per run
+save_total_limit: 3
+plot_loss: true
+overwrite_output_dir: false  # rerun resumes from the last checkpoint
+save_only_model: false
+report_to: tensorboard  # choices: [none, wandb, tensorboard, swanlab, mlflow]
+
+### train
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 4  # effective batch 128 on 4 GPU(s)
+learning_rate: 1.0e-04
+num_train_epochs: 1.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+train_sampling_strategy: group_by_length  # batches of similar length: ~19% less padding compute
+disable_gradient_checkpointing: true  # full GPUs: no recompute
+ddp_timeout: 180000000
+resume_from_checkpoint: null
+seed: 42
+data_seed: 42
+
+### eval
+eval_dataset: fundus_no_metadata_val_5k  # same fixed 5k val subset for every model
+per_device_eval_batch_size: 8  # eval materialises full logits (no Liger)
+eval_strategy: steps
+eval_steps: 373
+load_best_model_at_end: true  # keep the best-by-eval_loss checkpoint, not the last step
+metric_for_best_model: eval_loss
+greater_is_better: false
