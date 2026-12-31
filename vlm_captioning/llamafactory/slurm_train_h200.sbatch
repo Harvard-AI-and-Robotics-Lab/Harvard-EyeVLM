@@ -14,7 +14,7 @@
 set -euo pipefail
 
 CONFIG="$(readlink -f "${1:?usage: sbatch --gpus=N slurm_train_h200.sbatch <config.yaml>}")"
-HERE=/path/to/Harvard-FM-VLM/vlm_captioning/llamafactory
+HERE=/path/to/Harvard-EyeVLM/vlm_captioning/llamafactory
 ENV_BIN=$HOME/.conda/envs/fundus_lf/bin
 NGPU=$(nvidia-smi -L | wc -l)
 
@@ -46,5 +46,5 @@ export GPUS=$(seq -s, 0 $((NGPU - 1)))
 export HF_HUB_CACHE=/path/to/hf_cache HF_HUB_OFFLINE=1
 export LOG_DIR=/path/to/logs
 export ENV_BIN
-cd /path/to/Harvard-FM-VLM
+cd /path/to/Harvard-EyeVLM
 bash "$HERE/run_train.sh" "$CONFIG"

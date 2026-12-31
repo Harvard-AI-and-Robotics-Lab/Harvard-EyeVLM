@@ -1,4 +1,4 @@
-# Harvard-FM-VLM
+# Harvard-EyeVLM
 
 Code for **fundus photograph report generation with vision–language models (VLMs)**: building image–report
 training data from clinical fundus examination notes, fine-tuning six VLMs with LLaMA-Factory, prompting

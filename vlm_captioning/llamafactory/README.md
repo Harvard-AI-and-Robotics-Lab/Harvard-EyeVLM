@@ -74,7 +74,7 @@ pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126   #
 
 git clone https://github.com/hiyouga/LLaMA-Factory.git && cd LLaMA-Factory
 git checkout c683e59
-git apply /path/to/Harvard-FM-VLM/vlm_captioning/llamafactory/patches/llamafactory_c683e59.patch
+git apply /path/to/Harvard-EyeVLM/vlm_captioning/llamafactory/patches/llamafactory_c683e59.patch
 pip install -e ".[torch,metrics,deepspeed,liger-kernel]"
 pip install transformers==5.8.0 peft==0.18.1 trl==0.24.0 accelerate==1.11.0 datasets==4.0.0 \
             deepspeed==0.18.4 liger-kernel==0.8.5
