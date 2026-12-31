@@ -29,6 +29,8 @@ encoder; projector trained (full for Gemma 3 / MedGemma, LoRA on the visual merg
 colour images at 224 × 224; 1 epoch, learning rate 1e-4 (cosine, 3% warm-up), effective batch 32, random
 sampling, final checkpoint.
 
+The fine-tuned LoRA adapters are on Hugging Face: [harvardairobotics/Harvard-EyeVLM](https://huggingface.co/harvardairobotics/Harvard-EyeVLM).
+
 ## Layout
 
 ```text
